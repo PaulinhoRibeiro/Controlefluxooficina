@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Saídas - Oficina</title>
+    <style>
+        /* ============================================================
+           RESET E BASE
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f3f7;
+            color: #1a2639;
+            padding: 24px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1320px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 20, 30, 0.08), 0 8px 24px rgba(0, 0, 0, 0.02);
+            padding: 28px 32px 40px;
+            transition: all 0.2s;
+        }
+
+        /* ============================================================
+           CABEÇALHO
+           ============================================================ */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-left .logo {
+            font-size: 32px;
+            background: #eef4ff;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            color: #1a4b7a;
+        }
+
+        .header-left h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0b2a41;
+            letter-spacing: -0.5px;
+        }
+
+        .header-left h1 span {
+            color: #d45a2a;
+        }
+
+        .header-right {
+            font-size: 14px;
+            color: #64748b;
+            background: #f1f4f9;
+            padding: 8px 18px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-right i {
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           TABS
+           ============================================================ */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 28px;
+            background: #f1f4f9;
+            padding: 6px;
+            border-radius: 60px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5a72;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: #0b2a41;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #0b2a41;
+            box-shadow: 0 4px 12px rgba(0, 20, 30, 0.08);
+        }
+
+        .tab-btn .badge-tab {
+            background: #d45a2a;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 30px;
+            line-height: 1.4;
+        }
+
+        /* ============================================================
+           CONTEÚDO DAS ABAS
+           ============================================================ */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            border: 1px solid #e9edf2;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 18px rgba(0, 20, 30, 0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-header .icon {
+            font-size: 24px;
+            background: #eef4ff;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: #1a4b7a;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b2a41;
+            letter-spacing: -0.3px;
+        }
+
+        .card-header .sub {
+            margin-left: auto;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            background: #eef2f6;
+            padding: 4px 14px;
+            border-radius: 30px;
+        }
+
+        /* ============================================================
+           FORMULÁRIOS
+           ============================================================ */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1 1 180px;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid #dde3ea;
+            border-radius: 14px;
+            font-size: 14px;
+            background: white;
+            transition: 0.2s;
+            color: #1a2639;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a4b7a;
+            box-shadow: 0 0 0 4px rgba(26, 75, 122, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 56px;
+        }
+
+        /* ============================================================
+           CHECKLIST
+           ============================================================ */
+        .checklist-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin: 12px 0 8px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a2639;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1a4b7a;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .veiculo-history {
+            background: #eef4ff;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-size: 14px;
+            border-left: 5px solid #1a4b7a;
+            color: #1a2b3c;
+        }
+
+        .veiculo-history strong {
+            color: #0b2a41;
+        }
+
+        /* ============================================================
+           BOTÕES
+           ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #e2e8f0;
+            color: #1a2639;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-primary {
+            background: #1a4b7a;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f3b61;
+            box-shadow: 0 8px 24px rgba(26, 75, 122, 0.25);
+        }
+
+        .btn-success {
+            background: #0f7b4b;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #0b633a;
+            box-shadow: 0 8px 24px rgba(15, 123, 75, 0.25);
+        }
+
+        .btn-danger {
+            background: #b22234;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #8f1a1c;
+            box-shadow: 0 8px 24px rgba(178, 34, 52, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1a4b7a;
+            color: #1a4b7a;
+        }
+        .btn-outline:hover {
+            background: #1a4b7a;
+            color: white;
+            box-shadow: 0 8px 24px rgba(26, 75, 122, 0.15);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-sm {
+            padding: 7px 16px;
+            font-size: 13px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1a2639;
+        }
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        /* ============================================================
+           TABELAS
+           ============================================================ */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 4px;
+            border-radius: 16px;
+            background: white;
+            padding: 4px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #e9edf4;
+            border-radius: 16px 16px 0 0;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 16px;
+            font-weight: 700;
+            color: #1a2b3c;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: middle;
+            color: #1a2639;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f5f8fc;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 15px;
+        }
+
+        /* ============================================================
+           BADGES E STATUS
+           ============================================================ */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-test {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-test::before {
+            content: "⏳";
+        }
+
+        .badge-done {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .badge-done::before {
+            content: "✅";
+        }
+
+        .badge-alert {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .badge-alert::before {
+            content: "⚠️";
+        }
+
+        /* destaque para testes longos */
+        tr.long-test td {
+            background: #fef2f2 !important;
+            border-left: 5px solid #dc2626;
+        }
+        tr.long-test:hover td {
+            background: #fee2e2 !important;
+        }
+
+        /* ============================================================
+           MODAL
+           ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 36px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            animation: fadeSlide 0.25s ease;
+        }
+
+        .modal-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0b2a41;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-box .form-group {
+            margin-bottom: 18px;
+        }
+
+        .modal-box .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        /* ============================================================
+           DASHBOARD / STATS
+           ============================================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 20px;
+            padding: 18px 14px;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 20, 30, 0.06);
+        }
+
+        .stat-card .number {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0b2a41;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .stat-card .emoji {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                padding: 16px;
+                border-radius: 24px;
+            }
+            .header-left h1 {
+                font-size: 20px;
+            }
+            .header-left .logo {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+            .tabs {
+                border-radius: 32px;
+                padding: 4px;
+                gap: 4px;
+            }
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .tab-btn .badge-tab {
+                font-size: 10px;
+                padding: 1px 8px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 14px;
+            }
+            .form-group {
+                flex: 1 1 100%;
+                min-width: unset;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .card {
+                padding: 18px 16px;
+            }
+            .modal-box {
+                padding: 24px 20px;
+            }
+            .checklist-group {
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px;
+            }
+            .header-right {
+                font-size: 12px;
+                padding: 4px 14px;
+            }
+            .card-header .sub {
+                font-size: 11px;
+                padding: 2px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-card .number {
+                font-size: 26px;
+            }
+            .tab-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            .btn {
+                padding: 9px 18px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- CABEÇALHO -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">🔧</div>
+                <h1>Controle<span>Oficina</span></h1>
+            </div>
+            <div class="header-right">
+                <span>📅</span> <i id="dataAtual"></i>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">📊 Painel</button>
+            <button class="tab-btn" data-tab="nova-saida">🚦 Nova Saída</button>
+            <button class="tab-btn" data-tab="ativas">⏳ Em Teste <span class="badge-tab" id="badgeAtivas">0</span></button>
+            <button class="tab-btn" data-tab="historico">📋 Histórico</button>
+            <button class="tab-btn" data-tab="mecanicos">👨‍🔧 Mecânicos</button>
+            <button class="tab-btn" data-tab="veiculos">🚙 Veículos</button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAINEL -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid" id="dashboardStats">
+                <div class="stat-card"><span class="emoji">📦</span><div class="number" id="statTotal">0</div><div class="label">Total de Saídas</div></div>
+                <div class="stat-card"><span class="emoji">⏳</span><div class="number" id="statAtivas">0</div><div class="label">Em Teste</div></div>
+                <div class="stat-card"><span class="emoji">✅</span><div class="number" id="statFinalizadas">0</div><div class="label">Finalizadas</div></div>
+                <div class="stat-card"><span class="emoji">👨‍🔧</span><div class="number" id="statMecanicos">0</div><div class="label">Mecânicos</div></div>
+                <div class="stat-card"><span class="emoji">🚙</span><div class="number" id="statVeiculos">0</div><div class="label">Veículos</div></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📌</span>
+                    <h3>Últimas saídas</h3>
+                    <span class="sub">Atualizado agora</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Mecânico</th><th>Veículo</th><th>Saída</th><th>Status</th></tr></thead>
+                        <tbody id="ultimasSaidasBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVA SAÍDA -->
+        <div id="nova-saida" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📝</span>
+                    <h3>Registrar nova saída para teste</h3>
+                </div>
+                <form id="formNovaSaida">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="selectMecanico">Mecânico *</label>
+                            <select id="selectMecanico" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectVeiculo">Veículo *</label>
+                            <select id="selectVeiculo" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="motivoSaida">Motivo / Tipo de teste *</label>
+                            <input type="text" id="motivoSaida" placeholder="Ex: Rodagem, Freios, Motor..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kmSaida">Quilometragem de saída (km) *</label>
+                            <input type="number" id="kmSaida" placeholder="Ex: 15230" required min="0" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="tempoEstimado">Tempo estimado (minutos)</label>
+                            <input type="number" id="tempoEstimado" placeholder="Ex: 30" min="1" step="1">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label for="obsSaida">Observações de saída</label>
+                            <textarea id="obsSaida" placeholder="Itens a verificar, ruídos, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin: 18px 0 12px 0;">
+                        <label style="font-weight: 600; font-size: 14px; color: #1a2639;">✅ Checklist de segurança (obrigatório)</label>
+                        <div class="checklist-group" id="checklistContainer">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-item" data-item="farois"> Faróis funcionando
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-item" data-item="pneus"> Pneus calibrados
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-item" data-item="oleo"> Nível de óleo/água ok
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-item" data-item="documentos"> Documentos no veículo
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="veiculoHistoryContainer" style="margin: 12px 0;"></div>
+
+                    <div style="margin-top: 18px;">
+                        <button type="submit" class="btn btn-primary">🚀 Iniciar Teste</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SAÍDAS ATIVAS -->
+        <div id="ativas" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⏳</span>
+                    <h3>Testes em andamento</h3>
+                    <span class="sub" id="contAtivas">0</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Mecânico</th><th>Veículo</th><th>Saída</th><th>Km saída</th><th>Motivo</th><th>Previsto</th><th>Ação</th></tr></thead>
+                        <tbody id="ativasBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div id="historico" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🔍</span>
+                    <h3>Histórico completo</h3>
+                    <span class="sub" id="contHistorico">0</span>
+                </div>
+                <div class="form-row" style="margin-bottom: 18px; align-items: center;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="filtroMecanico">Filtrar por mecânico</label>
+                        <select id="filtroMecanico"><option value="">Todos</option></select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="filtroVeiculo">Filtrar por veículo</label>
+                        <select id="filtroVeiculo"><option value="">Todos</option></select>
+                    </div>
+                    <div class="form-group" style="flex: 0 0 auto; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-outline btn-sm" id="btnLimparFiltros">Limpar</button>
+                        <button class="btn btn-primary btn-sm" id="btnExportarCSV">📥 CSV</button>
+                        <button class="btn btn-whatsapp btn-sm" id="btnWhatsappDia">📱 WhatsApp</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Mecânico</th><th>Veículo</th><th>Motivo</th><th>Km Saída</th><th>Km Retorno</th><th>Distância</th><th>Saída</th><th>Retorno</th><th>Duração</th><th>Status</th></tr></thead>
+                        <tbody id="historicoBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MECÂNICOS -->
+        <div id="mecanicos" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">👨‍🔧</span>
+                    <h3>Gerenciar mecânicos</h3>
+                </div>
+                <form id="formMecanico" class="form-row">
+                    <div class="form-group">
+                        <label>Nome do mecânico *</label>
+                        <input type="text" id="nomeMecanico" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidade</label>
+                        <input type="text" id="especialidadeMecanico" placeholder="Motor, elétrica...">
+                    </div>
+                    <div class="form-group" style="flex: 0 0 auto;">
+                        <button type="submit" class="btn btn-primary">➕ Adicionar</button>
+                    </div>
+                </form>
+                <div class="table-wrapper" style="margin-top: 18px;">
+                    <table>
+                        <thead><tr><th>Nome</th><th>Especialidade</th><th>Ações</th></tr></thead>
+                        <tbody id="mecanicosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VEÍCULOS -->
+        <div id="veiculos" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🚙</span>
+                    <h3>Gerenciar veículos</h3>
+                </div>
+                <form id="formVeiculo" class="form-row">
+                    <div class="form-group">
+                        <label>Placa *</label>
+                        <input type="text" id="placaVeiculo" placeholder="ABC-1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo / Marca</label>
+                        <input type="text" id="modeloVeiculo" placeholder="Ex: Gol 1.6">
+                    </div>
+                    <div class="form-group" style="flex: 0 0 auto;">
+                        <button type="submit" class="btn btn-primary">➕ Adicionar</button>
+                    </div>
+                </form>
+                <div class="table-wrapper" style="margin-top: 18px;">
+                    <table>
+                        <thead><tr><th>Placa</th><th>Modelo</th><th>Ações</th></tr></thead>
+                        <tbody id="veiculosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL RETORNO -->
+    <div class="modal-overlay" id="modalRetorno">
+        <div class="modal-box">
+            <h3>✅ Finalizar teste</h3>
+            <form id="formRetorno">
+                <input type="hidden" id="retornoId" value="">
+                <div class="form-group">
+                    <label for="kmRetorno">Quilometragem de retorno (km) *</label>
+                    <input type="number" id="kmRetorno" placeholder="Ex: 15245" required min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="obsRetorno">Observações do teste (diagnóstico, conclusões) *</label>
+                    <textarea id="obsRetorno" placeholder="Ex: Ruído na suspensão confirmado apenas em buracos." rows="3" required></textarea>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" id="btnCancelarRetorno">Cancelar</button>
+                    <button type="submit" class="btn btn-success">✅ Registrar Retorno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  MODELO DE DADOS
+        // ================================================================
+        const STORAGE_KEYS = {
+            MECANICOS: 'oficina_mecanicos',
+            VEICULOS: 'oficina_veiculos',
+            SAIDAS: 'oficina_saidas'
+        };
+
+        let mecanicos = [];
+        let veiculos = [];
+        let saidas = [];
+
+        // ================================================================
+        //  CARREGAR / SALVAR
+        // ================================================================
+        function loadData() {
+            try {
+                mecanicos = JSON.parse(localStorage.getItem(STORAGE_KEYS.MECANICOS)) || [];
+                veiculos = JSON.parse(localStorage.getItem(STORAGE_KEYS.VEICULOS)) || [];
+                saidas = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAIDAS)) || [];
+            } catch (e) {
+                mecanicos = [];
+                veiculos = [];
+                saidas = [];
+            }
+            mecanicos = mecanicos.map(m => ({ ...m, id: m.id || Date.now() + Math.random() }));
+            veiculos = veiculos.map(v => ({ ...v, id: v.id || Date.now() + Math.random() }));
+            saidas = saidas.map(s => ({
+                ...s,
+                id: s.id || Date.now() + Math.random(),
+                kmSaida: s.kmSaida || null,
+                kmRetorno: s.kmRetorno || null,
+                tempoEstimado: s.tempoEstimado || null,
+                checklist: s.checklist || {},
+                observacaoRetorno: s.observacaoRetorno || '',
+                observacao: s.observacao || ''
+            }));
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.MECANICOS, JSON.stringify(mecanicos));
+            localStorage.setItem(STORAGE_KEYS.VEICULOS, JSON.stringify(veiculos));
+            localStorage.setItem(STORAGE_KEYS.SAIDAS, JSON.stringify(saidas));
+        }
+
+        // ================================================================
+        //  AUXILIARES
+        // ================================================================
+        function getMecanico(id) { return mecanicos.find(m => m.id === id); }
+
+        function getVeiculo(id) { return veiculos.find(v => v.id === id); }
+
+        function getMecanicoNome(id) { const m = getMecanico(id); return m ? m.nome : '(removido)'; }
+
+        function getVeiculoPlaca(id) { const v = getVeiculo(id); return v ? v.placa : '(removido)'; }
+
+        function getVeiculoModelo(id) { const v = getVeiculo(id); return v ? v.modelo : ''; }
+
+        function formatDate(d) {
+            if (!d) return '-';
+            const dt = new Date(d);
+            return dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit',
+                minute: '2-digit' });
+        }
+
+        function formatDateShort(d) {
+            if (!d) return '-';
+            const dt = new Date(d);
+            return dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function calcDuracao(saida, retorno) {
+            if (!retorno) return '-';
+            const diff = new Date(retorno) - new Date(saida);
+            if (diff < 0) return '0min';
+            const mins = Math.floor(diff / 60000);
+            if (mins < 60) return mins + 'min';
+            const horas = Math.floor(mins / 60);
+            const restMins = mins % 60;
+            return `${horas}h ${restMins}min`;
+        }
+
+        function gerarId() { return Date.now() + Math.random().toString(36).substr(2, 6); }
+
+        function isLongTest(saida) {
+            if (saida.retorno) return false;
+            const diff = Date.now() - new Date(saida.saida).getTime();
+            return diff > 120 * 60 * 1000;
+        }
+
+        function getDistancia(kmSaida, kmRetorno) {
+            if (kmSaida === null || kmRetorno === null) return '-';
+            const dist = kmRetorno - kmSaida;
+            return dist >= 0 ? dist + ' km' : '?';
+        }
+
+        // ================================================================
+        //  RENDERIZAÇÃO
+        // ================================================================
+        function renderAll() {
+            renderMecanicos();
+            renderVeiculos();
+            renderSelects();
+            renderDashboard();
+            renderAtivas();
+            renderHistorico();
+            renderUltimasSaidas();
+            renderFiltros();
+            updateVeiculoHistory();
+            atualizarBadges();
+            atualizarData();
+        }
+
+        function atualizarData() {
+            document.getElementById('dataAtual').textContent = new Date().toLocaleDateString('pt-BR', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function atualizarBadges() {
+            const ativas = saidas.filter(s => !s.retorno).length;
+            document.getElementById('badgeAtivas').textContent = ativas;
+            document.getElementById('contAtivas').textContent = ativas + ' em teste';
+            document.getElementById('contHistorico').textContent = saidas.length + ' registros';
+        }
+
+        // --- MECÂNICOS ---
+        function renderMecanicos() {
+            const tbody = document.getElementById('mecanicosBody');
+            if (!mecanicos.length) {
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-message">Nenhum mecânico cadastrado.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = mecanicos.map(m => `
+                    <tr>
+                        <td><strong>${m.nome}</strong></td>
+                        <td>${m.especialidade || '-'}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="removerMecanico('${m.id}')">Remover</button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function removerMecanico(id) {
+            if (!confirm('Remover este mecânico?')) return;
+            mecanicos = mecanicos.filter(m => m.id !== id);
+            saveData();
+            renderAll();
+        }
+
+        // --- VEÍCULOS ---
+        function renderVeiculos() {
+            const tbody = document.getElementById('veiculosBody');
+            if (!veiculos.length) {
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-message">Nenhum veículo cadastrado.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = veiculos.map(v => `
+                    <tr>
+                        <td><strong>${v.placa}</strong></td>
+                        <td>${v.modelo || '-'}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="removerVeiculo('${v.id}')">Remover</button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function removerVeiculo(id) {
+            if (!confirm('Remover este veículo?')) return;
+            veiculos = veiculos.filter(v => v.id !== id);
+            saveData();
+            renderAll();
+        }
+
+        // --- SELECTS ---
+        function renderSelects() {
+            const selMec = document.getElementById('selectMecanico');
+            const selVec = document.getElementById('selectVeiculo');
+            const selFiltroMec = document.getElementById('filtroMecanico');
+            const selFiltroVec = document.getElementById('filtroVeiculo');
+
+            const opMec = mecanicos.map(m => `<option value="${m.id}">${m.nome}</option>`).join('');
+            const opVec = veiculos.map(v => `<option value="${v.id}">${v.placa} - ${v.modelo || ''}</option>`).join('');
+
+            selMec.innerHTML = `<option value="">Selecione...</option>${opMec}`;
+            selVec.innerHTML = `<option value="">Selecione...</option>${opVec}`;
+
+            const valMec = selFiltroMec.value;
+            const valVec = selFiltroVec.value;
+            selFiltroMec.innerHTML = `<option value="">Todos</option>${opMec}`;
+            selFiltroMec.value = valMec;
+            selFiltroVec.innerHTML = `<option value="">Todos</option>${opVec}`;
+            selFiltroVec.value = valVec;
+        }
+
+        // --- DASHBOARD ---
+        function renderDashboard() {
+            const total = saidas.length;
+            const ativas = saidas.filter(s => !s.retorno).length;
+            const finalizadas = total - ativas;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statAtivas').textContent = ativas;
+            document.getElementById('statFinalizadas').textContent = finalizadas;
+            document.getElementById('statMecanicos').textContent = mecanicos.length;
+            document.getElementById('statVeiculos').textContent = veiculos.length;
+        }
+
+        // --- ÚLTIMAS SAÍDAS ---
+        function renderUltimasSaidas() {
+            const tbody = document.getElementById('ultimasSaidasBody');
+            const recentes = [...saidas].sort((a, b) => new Date(b.saida) - new Date(a.saida)).slice(0, 6);
+            if (!recentes.length) {
+                tbody.innerHTML = `<tr><td colspan="4" class="empty-message">Nenhuma saída registrada.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = recentes.map(s => {
+                const status = s.retorno ?
+                    `<span class="badge badge-done">Finalizada</span>` :
+                    `<span class="badge badge-test">Em teste</span>`;
+                return `<tr>
+                        <td>${getMecanicoNome(s.mecanicoId)}</td>
+                        <td>${getVeiculoPlaca(s.veiculoId)}</td>
+                        <td>${formatDate(s.saida)}</td>
+                        <td>${status}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        // --- SAÍDAS ATIVAS ---
+        function renderAtivas() {
+            const tbody = document.getElementById('ativasBody');
+            const ativas = saidas.filter(s => !s.retorno);
+            if (!ativas.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-message">Nenhum teste em andamento.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = ativas.map(s => {
+                const longClass = isLongTest(s) ? 'long-test' : '';
+                const previsto = s.tempoEstimado ? s.tempoEstimado + ' min' : '-';
+                return `<tr class="${longClass}">
+                        <td><strong>${getMecanicoNome(s.mecanicoId)}</strong></td>
+                        <td>${getVeiculoPlaca(s.veiculoId)} ${getVeiculoModelo(s.veiculoId) ? ' - ' + getVeiculoModelo(s.veiculoId) : ''}</td>
+                        <td>${formatDate(s.saida)}</td>
+                        <td>${s.kmSaida ?? '-'}</td>
+                        <td>${s.motivo || '-'}</td>
+                        <td>${previsto}</td>
+                        <td>
+                            <button class="btn btn-success btn-sm" onclick="abrirModalRetorno('${s.id}')">✅ Retornar</button>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        // --- HISTÓRICO ---
+        function renderHistorico() {
+            const filtroMec = document.getElementById('filtroMecanico').value;
+            const filtroVec = document.getElementById('filtroVeiculo').value;
+
+            let lista = [...saidas];
+            if (filtroMec) lista = lista.filter(s => s.mecanicoId === filtroMec);
+            if (filtroVec) lista = lista.filter(s => s.veiculoId === filtroVec);
+            lista.sort((a, b) => new Date(b.saida) - new Date(a.saida));
+
+            const tbody = document.getElementById('historicoBody');
+            if (!lista.length) {
+                tbody.innerHTML = `<tr><td colspan="10" class="empty-message">Nenhuma saída encontrada.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = lista.map(s => {
+                const duracao = s.retorno ? calcDuracao(s.saida, s.retorno) : '-';
+                const distancia = getDistancia(s.kmSaida, s.kmRetorno);
+                const status = s.retorno ?
+                    `<span class="badge badge-done">Finalizada</span>` :
+                    `<span class="badge badge-test">Em teste</span>`;
+                return `<tr>
+                        <td>${getMecanicoNome(s.mecanicoId)}</td>
+                        <td>${getVeiculoPlaca(s.veiculoId)}</td>
+                        <td>${s.motivo || '-'}</td>
+                        <td>${s.kmSaida ?? '-'}</td>
+                        <td>${s.kmRetorno ?? '-'}</td>
+                        <td>${distancia}</td>
+                        <td>${formatDate(s.saida)}</td>
+                        <td>${s.retorno ? formatDate(s.retorno) : '-'}</td>
+                        <td>${duracao}</td>
+                        <td>${status}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        // --- FILTROS ---
+        function renderFiltros() {
+            document.getElementById('filtroMecanico').addEventListener('change', renderHistorico);
+            document.getElementById('filtroVeiculo').addEventListener('change', renderHistorico);
+            document.getElementById('btnLimparFiltros').addEventListener('click', function() {
+                document.getElementById('filtroMecanico').value = '';
+                document.getElementById('filtroVeiculo').value = '';
+                renderHistorico();
+            });
+            document.getElementById('btnExportarCSV').addEventListener('click', exportarCSV);
+            document.getElementById('btnWhatsappDia').addEventListener('click', enviarRelatorioWhatsApp);
+        }
+
+        // ================================================================
+        //  HISTÓRICO DO VEÍCULO (tela Nova Saída)
+        // ================================================================
+        document.getElementById('selectVeiculo').addEventListener('change', updateVeiculoHistory);
+
+        function updateVeiculoHistory() {
+            const veiculoId = document.getElementById('selectVeiculo').value;
+            const container = document.getElementById('veiculoHistoryContainer');
+            if (!veiculoId) {
+                container.innerHTML = '';
+                return;
+            }
+            const historico = saidas.filter(s => s.veiculoId === veiculoId && s.retorno).sort((a, b) => new Date(b.saida) -
+                new Date(a.saida));
+            if (!historico.length) {
+                container.innerHTML = `<div class="veiculo-history">ℹ️ Este veículo ainda não possui histórico de testes finalizados.</div>`;
+                return;
+            }
+            const ultimo = historico[0];
+            container.innerHTML = `
+                    <div class="veiculo-history">
+                        <strong>Último teste deste veículo:</strong><br>
+                        📅 ${formatDate(ultimo.saida)} · ${ultimo.motivo || 'sem motivo'} · 
+                        🛣️ ${getDistancia(ultimo.kmSaida, ultimo.kmRetorno)} · 
+                        👨‍🔧 ${getMecanicoNome(ultimo.mecanicoId)}<br>
+                        ${ultimo.observacaoRetorno ? '📝 Obs: ' + ultimo.observacaoRetorno : ''}
+                    </div>
+                `;
+        }
+
+        // ================================================================
+        //  MODAL RETORNO
+        // ================================================================
+        let saidaEmRetorno = null;
+
+        function abrirModalRetorno(id) {
+            saidaEmRetorno = saidas.find(s => s.id === id);
+            if (!saidaEmRetorno) return;
+            document.getElementById('retornoId').value = id;
+            document.getElementById('kmRetorno').value = '';
+            document.getElementById('obsRetorno').value = '';
+            document.getElementById('modalRetorno').classList.add('active');
+            setTimeout(() => document.getElementById('kmRetorno').focus(), 100);
+        }
+
+        document.getElementById('btnCancelarRetorno').addEventListener('click', function() {
+            document.getElementById('modalRetorno').classList.remove('active');
+        });
+
+        document.getElementById('formRetorno').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('retornoId').value;
+            const kmRetorno = parseFloat(document.getElementById('kmRetorno').value);
+            const obsRetorno = document.getElementById('obsRetorno').value.trim();
+
+            if (isNaN(kmRetorno) || kmRetorno < 0) {
+                alert('Informe uma quilometragem de retorno válida.');
+                return;
+            }
+            if (!obsRetorno) {
+                alert('Descreva as observações do teste.');
+                return;
+            }
+
+            const saida = saidas.find(s => s.id === id);
+            if (!saida) return;
+
+            if (saida.kmSaida !== null && kmRetorno < saida.kmSaida) {
+                if (!confirm('A quilometragem de retorno é menor que a de saída. Confirmar?')) {
+                    return;
+                }
+            }
+
+            saida.kmRetorno = kmRetorno;
+            saida.observacaoRetorno = obsRetorno;
+            saida.retorno = new Date().toISOString();
+
+            saveData();
+            document.getElementById('modalRetorno').classList.remove('active');
+            renderAll();
+            alert('✅ Teste finalizado com sucesso!');
+        });
+
+        document.getElementById('modalRetorno').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('active');
+        });
+
+        // ================================================================
+        //  AÇÕES: NOVA SAÍDA
+        // ================================================================
+        document.getElementById('formNovaSaida').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mecanicoId = document.getElementById('selectMecanico').value;
+            const veiculoId = document.getElementById('selectVeiculo').value;
+            const motivo = document.getElementById('motivoSaida').value.trim();
+            const kmSaida = parseFloat(document.getElementById('kmSaida').value);
+            const tempoEstimado = parseInt(document.getElementById('tempoEstimado').value);
+            const obsSaida = document.getElementById('obsSaida').value.trim();
+
+            if (!mecanicoId || !veiculoId || !motivo || isNaN(kmSaida) || kmSaida < 0) {
+                alert('Preencha todos os campos obrigatórios (*) corretamente.');
+                return;
+            }
+
+            const checkboxes = document.querySelectorAll('.checklist-item');
+            let allChecked = true;
+            const checklistObj = {};
+            checkboxes.forEach(cb => {
+                const item = cb.dataset.item;
+                checklistObj[item] = cb.checked;
+                if (!cb.checked) allChecked = false;
+            });
+            if (!allChecked) {
+                alert('Todos os itens do checklist de segurança devem ser marcados.');
+                return;
+            }
+
+            const veiculoEmTeste = saidas.some(s => s.veiculoId === veiculoId && !s.retorno);
+            if (veiculoEmTeste) {
+                alert('Este veículo já está em teste no momento!');
+                return;
+            }
+
+            const novaSaida = {
+                id: gerarId(),
+                mecanicoId,
+                veiculoId,
+                motivo,
+                observacao: obsSaida,
+                kmSaida,
+                kmRetorno: null,
+                tempoEstimado: tempoEstimado || null,
+                checklist: checklistObj,
+                observacaoRetorno: '',
+                saida: new Date().toISOString(),
+                retorno: null
+            };
+
+            saidas.push(novaSaida);
+            saveData();
+            renderAll();
+
+            document.getElementById('motivoSaida').value = '';
+            document.getElementById('obsSaida').value = '';
+            document.getElementById('kmSaida').value = '';
+            document.getElementById('tempoEstimado').value = '';
+            document.getElementById('selectMecanico').value = '';
+            document.getElementById('selectVeiculo').value = '';
+            document.querySelectorAll('.checklist-item').forEach(cb => cb.checked = false);
+            document.getElementById('veiculoHistoryContainer').innerHTML = '';
+
+            alert('✅ Teste iniciado com sucesso!');
+        });
+
+        // ================================================================
+        //  AÇÕES: MECÂNICOS
+        // ================================================================
+        document.getElementById('formMecanico').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nomeMecanico').value.trim();
+            const especialidade = document.getElementById('especialidadeMecanico').value.trim();
+            if (!nome) { alert('Digite o nome do mecânico.'); return; }
+            if (mecanicos.some(m => m.nome.toLowerCase() === nome.toLowerCase())) {
+                alert('Já existe um mecânico com este nome.');
+                return;
+            }
+            mecanicos.push({ id: gerarId(), nome, especialidade });
+            saveData();
+            renderAll();
+            document.getElementById('nomeMecanico').value = '';
+            document.getElementById('especialidadeMecanico').value = '';
+        });
+
+        // ================================================================
+        //  AÇÕES: VEÍCULOS
+        // ================================================================
+        document.getElementById('formVeiculo').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const placa = document.getElementById('placaVeiculo').value.trim().toUpperCase();
+            const modelo = document.getElementById('modeloVeiculo').value.trim();
+            if (!placa) { alert('Digite a placa do veículo.'); return; }
+            if (veiculos.some(v => v.placa.toUpperCase() === placa)) {
+                alert('Já existe um veículo com esta placa.');
+                return;
+            }
+            veiculos.push({ id: gerarId(), placa, modelo });
+            saveData();
+            renderAll();
+            document.getElementById('placaVeiculo').value = '';
+            document.getElementById('modeloVeiculo').value = '';
+        });
+
+        // ================================================================
+        //  EXPORTAÇÃO CSV
+        // ================================================================
+        function exportarCSV() {
+            const filtroMec = document.getElementById('filtroMecanico').value;
+            const filtroVec = document.getElementById('filtroVeiculo').value;
+
+            let lista = [...saidas];
+            if (filtroMec) lista = lista.filter(s => s.mecanicoId === filtroMec);
+            if (filtroVec) lista = lista.filter(s => s.veiculoId === filtroVec);
+            lista.sort((a, b) => new Date(b.saida) - new Date(a.saida));
+
+            if (!lista.length) {
+                alert('Não há dados para exportar com os filtros atuais.');
+                return;
+            }
+
+            const headers = [
+                'Mecânico', 'Veículo (Placa)', 'Motivo', 'Km Saída', 'Km Retorno', 'Distância (km)',
+                'Data Saída', 'Data Retorno', 'Duração', 'Status', 'Observação Saída', 'Observação Retorno'
+            ];
+
+            const rows = lista.map(s => {
+                const duracao = s.retorno ? calcDuracao(s.saida, s.retorno) : '-';
+                const distancia = getDistancia(s.kmSaida, s.kmRetorno);
+                const status = s.retorno ? 'Finalizada' : 'Em teste';
+                return [
+                    getMecanicoNome(s.mecanicoId),
+                    getVeiculoPlaca(s.veiculoId),
+                    s.motivo || '-',
+                    s.kmSaida ?? '-',
+                    s.kmRetorno ?? '-',
+                    distancia,
+                    formatDate(s.saida),
+                    s.retorno ? formatDate(s.retorno) : '-',
+                    duracao,
+                    status,
+                    s.observacao || '-',
+                    s.observacaoRetorno || '-'
+                ];
+            });
+
+            let csvContent = headers.join(',') + '\n';
+            rows.forEach(row => {
+                const escaped = row.map(cell => {
+                    if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes(
+                            '\n'))) {
+                        return `"${cell.replace(/"/g, '""')}"`;
+                    }
+                    return cell;
+                });
+                csvContent += escaped.join(',') + '\n';
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `historico_saidas_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        // ================================================================
+        //  ENVIAR RELATÓRIO DO DIA VIA WHATSAPP
+        // ================================================================
+        function enviarRelatorioWhatsApp() {
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const amanha = new Date(hoje);
+            amanha.setDate(amanha.getDate() + 1);
+
+            const saidasHoje = saidas.filter(s => {
+                const dtSaida = new Date(s.saida);
+                return dtSaida >= hoje && dtSaida < amanha;
+            });
+
+            if (!saidasHoje.length) {
+                alert('Não há registros de saídas para o dia de hoje.');
+                return;
+            }
+
+            const total = saidasHoje.length;
+            const finalizadas = saidasHoje.filter(s => s.retorno).length;
+            const emTeste = total - finalizadas;
+            const kmTotal = saidasHoje.reduce((acc, s) => {
+                if (s.kmSaida !== null && s.kmRetorno !== null) {
+                    return acc + (s.kmRetorno - s.kmSaida);
+                }
+                return acc;
+            }, 0);
+
+            const lista = saidasHoje.map((s, i) => {
+                const status = s.retorno ? '✅ Finalizada' : '⏳ Em teste';
+                const km = getDistancia(s.kmSaida, s.kmRetorno);
+                const duracao = s.retorno ? calcDuracao(s.saida, s.retorno) : '-';
+                return `${i+1}. ${getVeiculoPlaca(s.veiculoId)} | ${s.motivo || 'Sem motivo'} | ${getMecanicoNome(s.mecanicoId)} | ${formatDateShort(s.saida)} | ${km} | ${duracao} | ${status}`;
+            }).join('\n');
+
+            const mensagem = `📋 *RELATÓRIO DIÁRIO - OFICINA*\n📅 ${new Date().toLocaleDateString('pt-BR')}\n\n` +
+                `📊 *Resumo:*\n` +
+                `Total de saídas: ${total}\n` +
+                `✅ Finalizadas: ${finalizadas}\n` +
+                `⏳ Em teste: ${emTeste}\n` +
+                `🛣️ Km total rodado: ${kmTotal} km\n\n` +
+                `📝 *Detalhes:*\n${lista}\n\n` +
+                `Enviado automaticamente pelo sistema de controle.`;
+
+            const textoCodificado = encodeURIComponent(mensagem);
+            const numero = ''; // Deixe vazio ou coloque o número com DDD (ex: 5511999999999)
+            const url = `https://wa.me/${numero}?text=${textoCodificado}`;
+            window.open(url, '_blank');
+        }
+
+        // ================================================================
+        //  NAVEGAÇÃO POR ABAS
+        // ================================================================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // ================================================================
+        //  INICIALIZAÇÃO
+        // ================================================================
+        loadData();
+        renderAll();
+
+        if (!mecanicos.length && !veiculos.length && !saidas.length) {
+            const m1 = { id: gerarId(), nome: 'Carlos Silva', especialidade: 'Motor' };
+            const m2 = { id: gerarId(), nome: 'Ana Souza', especialidade: 'Elétrica' };
+            const v1 = { id: gerarId(), placa: 'ABC-1234', modelo: 'Gol 1.6' };
+            const v2 = { id: gerarId(), placa: 'XYZ-5678', modelo: 'Civic 2.0' };
+            mecanicos = [m1, m2];
+            veiculos = [v1, v2];
+            const agora = new Date();
+            const saida1 = {
+                id: gerarId(),
+                mecanicoId: m1.id,
+                veiculoId: v1.id,
+                motivo: 'Teste de rodagem',
+                observacao: 'Verificar ruído na suspensão',
+                kmSaida: 15230,
+                kmRetorno: 15238,
+                tempoEstimado: 30,
+                checklist: { farois: true, pneus: true, oleo: true, documentos: true },
+                observacaoRetorno: 'Ruído confirmado na suspensão traseira. Necessário troca de buchas.',
+                saida: new Date(agora.getTime() - 45 * 60000).toISOString(),
+                retorno: new Date(agora.getTime() - 5 * 60000).toISOString()
+            };
+            const saida2 = {
+                id: gerarId(),
+                mecanicoId: m2.id,
+                veiculoId: v2.id,
+                motivo: 'Teste de freios',
+                observacao: 'Medir distância de frenagem',
+                kmSaida: 10200,
+                kmRetorno: null,
+                tempoEstimado: 45,
+                checklist: { farois: true, pneus: true, oleo: true, documentos: true },
+                observacaoRetorno: '',
+                saida: new Date(agora.getTime() - 20 * 60000).toISOString(),
+                retorno: null
+            };
+            saidas = [saida1, saida2];
+            saveData();
+            renderAll();
+        }
+    </script>
+
+</body>
+</html>

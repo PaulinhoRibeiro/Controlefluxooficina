@@ -982,20 +982,15 @@
         //  AUXILIARES
         // ================================================================
         function getMecanico(id) { return mecanicos.find(m => m.id === id); }
-
         function getVeiculo(id) { return veiculos.find(v => v.id === id); }
-
         function getMecanicoNome(id) { const m = getMecanico(id); return m ? m.nome : '(removido)'; }
-
         function getVeiculoPlaca(id) { const v = getVeiculo(id); return v ? v.placa : '(removido)'; }
-
         function getVeiculoModelo(id) { const v = getVeiculo(id); return v ? v.modelo : ''; }
 
         function formatDate(d) {
             if (!d) return '-';
             const dt = new Date(d);
-            return dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit',
-                minute: '2-digit' });
+            return dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         }
 
         function formatDateShort(d) {
@@ -1070,14 +1065,14 @@
                 return;
             }
             tbody.innerHTML = mecanicos.map(m => `
-                    <tr>
-                        <td><strong>${m.nome}</strong></td>
-                        <td>${m.especialidade || '-'}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm" onclick="removerMecanico('${m.id}')">Remover</button>
-                        </td>
-                    </tr>
-                `).join('');
+                <tr>
+                    <td><strong>${m.nome}</strong></td>
+                    <td>${m.especialidade || '-'}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="removerMecanico('${m.id}')">Remover</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         function removerMecanico(id) {
@@ -1095,14 +1090,14 @@
                 return;
             }
             tbody.innerHTML = veiculos.map(v => `
-                    <tr>
-                        <td><strong>${v.placa}</strong></td>
-                        <td>${v.modelo || '-'}</td>
-                        <td>
-                            <button class="btn btn-danger btn-sm" onclick="removerVeiculo('${v.id}')">Remover</button>
-                        </td>
-                    </tr>
-                `).join('');
+                <tr>
+                    <td><strong>${v.placa}</strong></td>
+                    <td>${v.modelo || '-'}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="removerVeiculo('${v.id}')">Remover</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         function removerVeiculo(id) {
@@ -1158,11 +1153,11 @@
                     `<span class="badge badge-done">Finalizada</span>` :
                     `<span class="badge badge-test">Em teste</span>`;
                 return `<tr>
-                        <td>${getMecanicoNome(s.mecanicoId)}</td>
-                        <td>${getVeiculoPlaca(s.veiculoId)}</td>
-                        <td>${formatDate(s.saida)}</td>
-                        <td>${status}</td>
-                    </tr>`;
+                    <td>${getMecanicoNome(s.mecanicoId)}</td>
+                    <td>${getVeiculoPlaca(s.veiculoId)}</td>
+                    <td>${formatDate(s.saida)}</td>
+                    <td>${status}</td>
+                </tr>`;
             }).join('');
         }
 
@@ -1178,16 +1173,16 @@
                 const longClass = isLongTest(s) ? 'long-test' : '';
                 const previsto = s.tempoEstimado ? s.tempoEstimado + ' min' : '-';
                 return `<tr class="${longClass}">
-                        <td><strong>${getMecanicoNome(s.mecanicoId)}</strong></td>
-                        <td>${getVeiculoPlaca(s.veiculoId)} ${getVeiculoModelo(s.veiculoId) ? ' - ' + getVeiculoModelo(s.veiculoId) : ''}</td>
-                        <td>${formatDate(s.saida)}</td>
-                        <td>${s.kmSaida ?? '-'}</td>
-                        <td>${s.motivo || '-'}</td>
-                        <td>${previsto}</td>
-                        <td>
-                            <button class="btn btn-success btn-sm" onclick="abrirModalRetorno('${s.id}')">✅ Retornar</button>
-                        </td>
-                    </tr>`;
+                    <td><strong>${getMecanicoNome(s.mecanicoId)}</strong></td>
+                    <td>${getVeiculoPlaca(s.veiculoId)} ${getVeiculoModelo(s.veiculoId) ? ' - ' + getVeiculoModelo(s.veiculoId) : ''}</td>
+                    <td>${formatDate(s.saida)}</td>
+                    <td>${s.kmSaida ?? '-'}</td>
+                    <td>${s.motivo || '-'}</td>
+                    <td>${previsto}</td>
+                    <td>
+                        <button class="btn btn-success btn-sm" onclick="abrirModalRetorno('${s.id}')">✅ Retornar</button>
+                    </td>
+                </tr>`;
             }).join('');
         }
 
@@ -1213,17 +1208,17 @@
                     `<span class="badge badge-done">Finalizada</span>` :
                     `<span class="badge badge-test">Em teste</span>`;
                 return `<tr>
-                        <td>${getMecanicoNome(s.mecanicoId)}</td>
-                        <td>${getVeiculoPlaca(s.veiculoId)}</td>
-                        <td>${s.motivo || '-'}</td>
-                        <td>${s.kmSaida ?? '-'}</td>
-                        <td>${s.kmRetorno ?? '-'}</td>
-                        <td>${distancia}</td>
-                        <td>${formatDate(s.saida)}</td>
-                        <td>${s.retorno ? formatDate(s.retorno) : '-'}</td>
-                        <td>${duracao}</td>
-                        <td>${status}</td>
-                    </tr>`;
+                    <td>${getMecanicoNome(s.mecanicoId)}</td>
+                    <td>${getVeiculoPlaca(s.veiculoId)}</td>
+                    <td>${s.motivo || '-'}</td>
+                    <td>${s.kmSaida ?? '-'}</td>
+                    <td>${s.kmRetorno ?? '-'}</td>
+                    <td>${distancia}</td>
+                    <td>${formatDate(s.saida)}</td>
+                    <td>${s.retorno ? formatDate(s.retorno) : '-'}</td>
+                    <td>${duracao}</td>
+                    <td>${status}</td>
+                </tr>`;
             }).join('');
         }
 
@@ -1252,22 +1247,21 @@
                 container.innerHTML = '';
                 return;
             }
-            const historico = saidas.filter(s => s.veiculoId === veiculoId && s.retorno).sort((a, b) => new Date(b.saida) -
-                new Date(a.saida));
+            const historico = saidas.filter(s => s.veiculoId === veiculoId && s.retorno).sort((a, b) => new Date(b.saida) - new Date(a.saida));
             if (!historico.length) {
                 container.innerHTML = `<div class="veiculo-history">ℹ️ Este veículo ainda não possui histórico de testes finalizados.</div>`;
                 return;
             }
             const ultimo = historico[0];
             container.innerHTML = `
-                    <div class="veiculo-history">
-                        <strong>Último teste deste veículo:</strong><br>
-                        📅 ${formatDate(ultimo.saida)} · ${ultimo.motivo || 'sem motivo'} · 
-                        🛣️ ${getDistancia(ultimo.kmSaida, ultimo.kmRetorno)} · 
-                        👨‍🔧 ${getMecanicoNome(ultimo.mecanicoId)}<br>
-                        ${ultimo.observacaoRetorno ? '📝 Obs: ' + ultimo.observacaoRetorno : ''}
-                    </div>
-                `;
+                <div class="veiculo-history">
+                    <strong>Último teste deste veículo:</strong><br>
+                    📅 ${formatDate(ultimo.saida)} · ${ultimo.motivo || 'sem motivo'} · 
+                    🛣️ ${getDistancia(ultimo.kmSaida, ultimo.kmRetorno)} · 
+                    👨‍🔧 ${getMecanicoNome(ultimo.mecanicoId)}<br>
+                    ${ultimo.observacaoRetorno ? '📝 Obs: ' + ultimo.observacaoRetorno : ''}
+                </div>
+            `;
         }
 
         // ================================================================
@@ -1328,7 +1322,7 @@
         });
 
         // ================================================================
-        //  AÇÕES: NOVA SAÍDA
+        //  AÇÕES: NOVA SAÍDA (CORRIGIDO - seletor do checklist)
         // ================================================================
         document.getElementById('formNovaSaida').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -1344,7 +1338,8 @@
                 return;
             }
 
-            const checkboxes = document.querySelectorAll('.checklist-item');
+            // ⚠️ CORREÇÃO: selecionar apenas os inputs com a classe .checklist-item (são os checkboxes)
+            const checkboxes = document.querySelectorAll('input.checklist-item[type="checkbox"]');
             let allChecked = true;
             const checklistObj = {};
             checkboxes.forEach(cb => {
@@ -1388,7 +1383,7 @@
             document.getElementById('tempoEstimado').value = '';
             document.getElementById('selectMecanico').value = '';
             document.getElementById('selectVeiculo').value = '';
-            document.querySelectorAll('.checklist-item').forEach(cb => cb.checked = false);
+            document.querySelectorAll('input.checklist-item[type="checkbox"]').forEach(cb => cb.checked = false);
             document.getElementById('veiculoHistoryContainer').innerHTML = '';
 
             alert('✅ Teste iniciado com sucesso!');
@@ -1477,8 +1472,7 @@
             let csvContent = headers.join(',') + '\n';
             rows.forEach(row => {
                 const escaped = row.map(cell => {
-                    if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes(
-                            '\n'))) {
+                    if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))) {
                         return `"${cell.replace(/"/g, '""')}"`;
                     }
                     return cell;
@@ -1540,7 +1534,7 @@
                 `Enviado automaticamente pelo sistema de controle.`;
 
             const textoCodificado = encodeURIComponent(mensagem);
-            const numero = ''; // Deixe vazio ou coloque o número com DDD (ex: 5511999999999)
+            const numero = ''; // Insira o número com DDD (ex: 5511999999999)
             const url = `https://wa.me/${numero}?text=${textoCodificado}`;
             window.open(url, '_blank');
         }
